@@ -19,6 +19,7 @@ class DocumentController extends Controller
         try {
             $user = Auth::user();
             
+<<<<<<< HEAD
             // Handle admin users separately
             if ($user->isAdmin()) {
                 $year = now()->year;
@@ -44,6 +45,9 @@ class DocumentController extends Controller
             }
             
             // Check if regular user has a unit assigned
+=======
+            // Check if user has a unit assigned
+>>>>>>> aa976b8ceb30a32ced7f165f3886fbaff8b03ab4
             if (!$user->unit_id) {
                 return response()->json(['error' => 'User is not assigned to a unit'], 400);
             }
@@ -119,8 +123,13 @@ class DocumentController extends Controller
             'file' => 'required|file|mimes:pdf,doc,docx,jpg,jpeg,png|max:10240', // 10MB max
         ]);
         
+<<<<<<< HEAD
         // Prevent sending to same unit (only for non-admin users)
         if (!$user->isAdmin() && $request->receiving_unit_id == $user->unit_id) {
+=======
+        // Prevent sending to same unit
+        if ($request->receiving_unit_id == $user->unit_id) {
+>>>>>>> aa976b8ceb30a32ced7f165f3886fbaff8b03ab4
             return back()->withErrors(['receiving_unit_id' => 'You cannot send a document to your own unit.']);
         }
         
@@ -133,12 +142,19 @@ class DocumentController extends Controller
         }
         
         // Create document
+<<<<<<< HEAD
         // Admin can have null sender_unit_id
+=======
+>>>>>>> aa976b8ceb30a32ced7f165f3886fbaff8b03ab4
         Document::create([
             'document_number' => $request->document_number,
             'title' => $request->title,
             'document_type' => $request->document_type,
+<<<<<<< HEAD
             'sender_unit_id' => $user->isAdmin() ? null : $user->unit_id,
+=======
+            'sender_unit_id' => $user->unit_id, // Current user's unit
+>>>>>>> aa976b8ceb30a32ced7f165f3886fbaff8b03ab4
             'receiving_unit_id' => $request->receiving_unit_id,
             'file_path' => $filePath,
             'status' => 'incoming', // Default status

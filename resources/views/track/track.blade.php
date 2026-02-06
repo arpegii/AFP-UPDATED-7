@@ -164,7 +164,11 @@
                                     </div>
                                     <div>
                                         <p class="text-xs text-gray-500 mb-1">From</p>
+<<<<<<< HEAD
                                         <p class="text-sm font-medium text-gray-900">{{ $document->senderUnit ? $document->senderUnit->name : 'Admin' }}</p>
+=======
+                                        <p class="text-sm font-medium text-gray-900">{{ $document->senderUnit->name ?? '-' }}</p>
+>>>>>>> aa976b8ceb30a32ced7f165f3886fbaff8b03ab4
                                     </div>
                                     <div>
                                         <p class="text-xs text-gray-500 mb-1">To</p>
@@ -201,10 +205,17 @@
                                     </div>
                                     <div class="space-y-1">
                                         <p class="timeline-detail">
+<<<<<<< HEAD
                                             <strong>at</strong> {{ $document->senderUnit ? $document->senderUnit->name : 'Admin' }}
                                         </p>
                                         <p class="timeline-detail">
                                             <strong>by</strong> {{ $document->senderUnit ? $document->senderUnit->name : 'Admin' }}
+=======
+                                            <strong>at</strong> {{ $document->senderUnit->name ?? '-' }}
+                                        </p>
+                                        <p class="timeline-detail">
+                                            <strong>by</strong> {{ $document->senderUnit->name ?? 'System' }}
+>>>>>>> aa976b8ceb30a32ced7f165f3886fbaff8b03ab4
                                         </p>
                                     </div>
                                 </div>
